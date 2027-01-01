@@ -13,6 +13,8 @@ interface ReferenceGroup {
   title: string;
   description: string;
   note?: string;
+  /** false for gestures, keys and settings, which are not typed in a shell. */
+  prompt?: boolean;
   items: ReferenceItem[];
 }
 
@@ -24,6 +26,7 @@ const isReferenceGroup = (value: unknown): value is ReferenceGroup =>
   isString(value.title) &&
   isString(value.description) &&
   (value.note === undefined || isString(value.note)) &&
+  (value.prompt === undefined || typeof value.prompt === "boolean") &&
   Array.isArray(value.items) &&
   value.items.every(isReferenceItem);
 
@@ -58,7 +61,9 @@ const ProductReference = ({ slug }: ProductReferenceProps) => {
                     className="grid grid-cols-1 gap-x-6 gap-y-1 border-t border-line py-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
                   >
                     <code className="font-mono text-[12.5px] leading-[1.6] text-ink [overflow-wrap:anywhere]">
-                      <span className="select-none text-faint">$ </span>
+                      {group.prompt === false ? null : (
+                        <span className="select-none text-faint">$ </span>
+                      )}
                       {item.cmd}
                     </code>
                     <span className="text-[13.5px] leading-[1.55] text-dim">{item.desc}</span>

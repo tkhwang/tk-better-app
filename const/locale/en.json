@@ -9,7 +9,7 @@
   "hero": {
     "eyebrow": "human + AI workflow",
     "title": "A better workflow for collaborating *with AI agents*.",
-    "subtitle": "Intent and decisions stay with you; agents do the work in between, with a clear handoff at every step. I build this workflow in the open as four pieces you can use together or alone: isolated task spaces, intent in your own words, staged runs with a human gate at each stage, and a window that shows what every agent is doing.",
+    "subtitle": "Intent and decisions stay with you; agents do the work in between, with a clear handoff at every step. I build this workflow in the open as four pieces you can use together or alone: isolated task spaces, intent in your own words, staged runs with a human gate at each stage, and a window that shows what every agent is doing. Beside it are two small tools for every day: folders at the edge of your screen, and saved links that become notes.",
     "meta": "Open source · macOS first · built in the open on",
     "meta_link": "github.com/tkhwang →",
     "primary": "Explore the workflow"
@@ -22,7 +22,7 @@
   "products": {
     "eyebrow": "products",
     "title": "You lead, AI sharpens.\nHand off.\nCheck together.",
-    "subtitle": "Plans start from your intent and taste, and the work you hand off comes back to you at each stage. Each tool covers a different point in that flow, and any one works on its own.",
+    "subtitle": "Plans start from your intent and taste, and the work you hand off comes back to you at each stage. Four tools each cover a different point in that flow; Bezelet and Knowledge Flow take care of the files and links around it. Any one works on its own.",
     "items": {
       "workbranch": {
         "category": "CLI + macOS Companion",
@@ -63,6 +63,26 @@
         "primary": "Open herdr-mods",
         "secondary": "GitHub",
         "role": "Agent window"
+      },
+      "bezelet": {
+        "category": "macOS app",
+        "status": "Available now",
+        "platforms": "macOS 14+ · MIT",
+        "title": "Bezelet",
+        "description": "A small tape at the edge of your Mac screen with your folder behind it. Hover to open it, drag a file out or in, move away and it hides again.",
+        "primary": "Open Bezelet",
+        "secondary": "GitHub",
+        "role": "Files at hand"
+      },
+      "knowledge-flow": {
+        "category": "Obsidian plugin",
+        "status": "Available now",
+        "platforms": "Obsidian 1.11.4+ desktop · MIT",
+        "title": "Knowledge Flow",
+        "description": "Save a link to Todoist once and it becomes an Obsidian note with its title, author and kind. Papers bring their PDF along, on to Calibre and Notability.",
+        "primary": "Open Knowledge Flow",
+        "secondary": "GitHub",
+        "role": "Links to notes"
       }
     },
     "open": "open",
@@ -902,6 +922,365 @@
         "label": "the window and its mods",
         "right": "readme hero",
         "caption": "The Herdr window that layouts/main-dev.json builds, in Catppuccin Mocha. Each block carries the name of the mod that fills it: better-spaces and agents-dev in the sidebar, tabs-dev as the tab bar, git-graph, better-changes, and files-dev in the side panel. The center pane runs ./sync.sh apply."
+      }
+    },
+    "bezelet": {
+      "hero": {
+        "badge": "Open source · macOS app",
+        "name": "Bezelet",
+        "tagline": "Your folders, one hover away *at the edge of your screen*.",
+        "subtitle": "Still opening Finder, moving its window out of the way and closing it again, all for one file you just downloaded? Bezelet sticks a small tape with your folder’s name on it to the edge of your Mac screen. Move the pointer to it and the folder opens; move away and it hides again. Your work and your windows stay as they were.",
+        "platforms": "macOS 14 or later · MIT",
+        "figure_alt": "The Downloads folder open beside a yellow tape on the right edge of the screen, with tabs for Downloads, Documents and Design and a list of recent files."
+      },
+      "features": {
+        "eyebrow": "What it does",
+        "title": "Open. Take the file. Carry on.",
+        "subtitle": "A tape until you need it, a folder while you do. No window to place and none to close.",
+        "items": [
+          {
+            "title": "Just a tape until you need it",
+            "description": "Hover over the tape and the folder slides out. Move the pointer away and it closes by itself, so there is no window to put back.",
+            "points": [
+              "Opening it by hover leaves the keyboard with the app you are typing in, until you click the folder",
+              "It stays open while you drag a file or look at a preview",
+              "There is a tape on every display you have connected"
+            ]
+          },
+          {
+            "title": "Drag files out, drop files in",
+            "description": "Drag a file from the folder straight into the app you are using. To put one in, drag it to the tape: the folder opens, and you drop it inside.",
+            "points": [
+              "Dropping moves the file; hold ⌥ Option while dropping to copy it",
+              "Files with the same name are never overwritten: the new one becomes “name 2”"
+            ]
+          },
+          {
+            "title": "Find and look through files",
+            "description": "Press ⌃⌥B from any app and start searching right away. Press Space to preview a file with Quick Look, or double-click to open it.",
+            "points": [
+              "Arrow keys keep moving the selection while the preview is open",
+              "Right-click a file to show it in Finder, copy it or its path, or move it to the Trash"
+            ]
+          },
+          {
+            "title": "Put it where it suits you",
+            "description": "Drag the tape along its edge or over to another one: top, bottom, left or right. Start with Downloads, add the folders you use often, and switch between them with tabs.",
+            "points": [
+              "List, icons or large icons, remembered for each folder",
+              "Sort by name, kind, date added, date modified or size",
+              "Hide the tape and a thin strip at the same place still opens the folder"
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "title": "Gestures and settings",
+        "subtitle": "Everything happens at the tape or inside the open folder.",
+        "groups": [
+          {
+            "title": "With the pointer",
+            "description": "On the tape and in the open folder.",
+            "prompt": false,
+            "items": [
+              {
+                "cmd": "Hover over the tape",
+                "desc": "Open the folder. Move away to close it."
+              },
+              {
+                "cmd": "Drag a file out",
+                "desc": "Use it in another app."
+              },
+              {
+                "cmd": "Drop a file in the folder",
+                "desc": "Move it there. Hold ⌥ Option to copy instead."
+              },
+              {
+                "cmd": "Drag the tape",
+                "desc": "Move it along the edge, or to another edge."
+              },
+              {
+                "cmd": "Right-click the tape",
+                "desc": "Open the settings."
+              }
+            ]
+          },
+          {
+            "title": "With the keyboard",
+            "description": "⌃⌥B works from any app.",
+            "prompt": false,
+            "items": [
+              {
+                "cmd": "⌃ ⌥ B",
+                "desc": "Open the folder, ready to search. Press again to close it."
+              },
+              {
+                "cmd": "Space",
+                "desc": "Preview the selected files."
+              },
+              {
+                "cmd": "↑ ↓",
+                "desc": "Move through files, also while the preview is open."
+              },
+              {
+                "cmd": "Double-click",
+                "desc": "Open the file in its default app."
+              }
+            ]
+          },
+          {
+            "title": "Settings",
+            "description": "Right-click the tape, or use the gear or the menu bar icon.",
+            "prompt": false,
+            "items": [
+              {
+                "cmd": "Add Folder…",
+                "desc": "Add one or more folders as tabs."
+              },
+              {
+                "cmd": "Position",
+                "desc": "Top, bottom, left or right."
+              },
+              {
+                "cmd": "Hide the Tape",
+                "desc": "Keep only a thin strip that senses the pointer."
+              },
+              {
+                "cmd": "Open at Login",
+                "desc": "Start Bezelet with your Mac."
+              }
+            ]
+          },
+          {
+            "title": "From source",
+            "description": "Needs macOS 14 and the Xcode Command Line Tools with Swift 6.",
+            "items": [
+              {
+                "cmd": "./scripts/build-app.sh",
+                "desc": "Build dist/Bezelet.app."
+              },
+              {
+                "cmd": "swift run Bezelet",
+                "desc": "Build and run without the app bundle."
+              },
+              {
+                "cmd": "swift test",
+                "desc": "Run the tests."
+              }
+            ],
+            "note": "Quit the running Bezelet from the menu bar before opening a new build."
+          }
+        ]
+      },
+      "install": {
+        "title": "Install",
+        "subtitle": "Needs macOS 14 or later. Bezelet asks once for access to your Downloads folder; please allow it.",
+        "tabs": {
+          "cask": {
+            "label": "Homebrew",
+            "note": "Installs Bezelet.app into Applications"
+          },
+          "zip": {
+            "label": "Zip",
+            "note": "The latest release on GitHub",
+            "description": "Download the zip and move Bezelet.app to your Applications folder.",
+            "action": "Open the release"
+          }
+        }
+      },
+      "cta": {
+        "title": "Stop opening Finder for one file",
+        "description": "Install it, hover over the tape, and drag out the file you just downloaded.",
+        "primary": "Get started",
+        "secondary": "View on GitHub"
+      },
+      "facts": [
+        "github stars",
+        "latest release",
+        "screen edges to choose from",
+        "views per folder"
+      ],
+      "plate": {
+        "label": "the tape and the folder",
+        "right": "readme hero",
+        "caption": "The tape sits on the right edge; the open folder beside it has tabs for your folders, a search field, and the newest files on top."
+      }
+    },
+    "knowledge-flow": {
+      "hero": {
+        "badge": "Open source · Obsidian plugin",
+        "name": "Knowledge Flow",
+        "tagline": "Save a link once. *It ends up where you read and think.*",
+        "subtitle": "Share a link to your Todoist Inbox from your phone or Mac. While Obsidian is open, the plugin creates one note per link and fills in its title, author and kind. For papers it also saves the PDF, and can hand it on to Calibre and Notability. Todoist is only ever read.",
+        "platforms": "Obsidian 1.11.4 or later, desktop · Notability on macOS only · MIT",
+        "figure_alt": "Every link saved in Todoist becomes an Obsidian note, and the PDFs of papers go on to Calibre and Notability."
+      },
+      "features": {
+        "eyebrow": "What it does",
+        "title": "One inbox in. Notes and papers out.",
+        "subtitle": "You keep saving links the way you already do. The plugin does the filing.",
+        "items": [
+          {
+            "title": "Every link becomes a note",
+            "description": "Videos, blog posts, GitHub repositories and papers each get a note of their own, with the details already filled in. The plugin imports when Obsidian opens and then every 5 minutes.",
+            "points": [
+              "Papers get title and authors, videos title and channel, repositories owner/name and description",
+              "Use your own template; missing properties are added",
+              "Only the Inbox is read, and tasks without a link are ignored"
+            ]
+          },
+          {
+            "title": "Papers bring their PDF",
+            "description": "The PDF of each new paper is saved to a Papers folder in Dropbox, iCloud Drive, Google Drive or any folder you choose. Turn on Calibre or Notability and it goes there too.",
+            "points": [
+              "Works with arXiv, links that end in .pdf, and pages that name their PDF in a citation_pdf_url tag",
+              "Calibre gets the title, the authors and the tag “paper”; while Calibre is open, papers wait until it is closed",
+              "Notability comes to the front with the PDF open; finish the import there if it asks"
+            ]
+          },
+          {
+            "title": "Created once, never overwritten",
+            "description": "A note is yours as soon as it exists. Move it, rename it or delete it, and it is not created again. A link already in the vault is skipped.",
+            "points": [
+              "Text you add to the task is kept under “Todoist memo”",
+              "If a page is unreachable, the plugin tries again at the next import; after three failures it creates the note with the text of the task as its title"
+            ]
+          },
+          {
+            "title": "Todoist stays as it is",
+            "description": "The plugin never completes, edits or deletes a task. Your API token is kept in Obsidian’s secret storage, not in the vault, and is sent only to Todoist.",
+            "points": [
+              "It contacts the Todoist API and the links you save, plus the arXiv API and YouTube oEmbed for details",
+              "Saving PDFs can be turned off; notes are still created"
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "title": "Notes, commands and settings",
+        "subtitle": "What ends up in each note, and what you can change.",
+        "groups": [
+          {
+            "title": "What each link becomes",
+            "description": "The kind property tells them apart.",
+            "prompt": false,
+            "items": [
+              {
+                "cmd": "kind: paper",
+                "desc": "arXiv and other papers: title and authors, and the PDF is saved."
+              },
+              {
+                "cmd": "kind: video",
+                "desc": "YouTube and other videos: title and channel name."
+              },
+              {
+                "cmd": "kind: repo",
+                "desc": "GitHub repositories: owner/name and description."
+              },
+              {
+                "cmd": "kind: article",
+                "desc": "Other pages: title, and the author if the page names one."
+              }
+            ]
+          },
+          {
+            "title": "Commands in Obsidian",
+            "description": "From the command palette.",
+            "prompt": false,
+            "items": [
+              {
+                "cmd": "Knowledge Flow: Import now",
+                "desc": "Import without waiting for the next interval."
+              },
+              {
+                "cmd": "Knowledge Flow: Save the paper of the current note",
+                "desc": "Save the PDF of an earlier paper, or open one in Notability again."
+              }
+            ],
+            "note": "If you sync your vault, enable the plugin on one computer only to avoid duplicate notes."
+          },
+          {
+            "title": "Settings",
+            "description": "The defaults work once the token is set.",
+            "prompt": false,
+            "items": [
+              {
+                "cmd": "Note folder",
+                "desc": "+"
+              },
+              {
+                "cmd": "Interval in minutes",
+                "desc": "5"
+              },
+              {
+                "cmd": "PDF location",
+                "desc": "Dropbox, in the folder Papers"
+              },
+              {
+                "cmd": "Add to Calibre",
+                "desc": "Off"
+              },
+              {
+                "cmd": "Open in Notability",
+                "desc": "Off, macOS only"
+              }
+            ],
+            "note": "Cloud folders are found automatically on macOS only."
+          },
+          {
+            "title": "Development",
+            "description": "Needs pnpm.",
+            "items": [
+              {
+                "cmd": "pnpm dev",
+                "desc": "Rebuild on change."
+              },
+              {
+                "cmd": "pnpm test",
+                "desc": "Run the tests."
+              },
+              {
+                "cmd": "pnpm build",
+                "desc": "Type check and production bundle."
+              },
+              {
+                "cmd": "pnpm local",
+                "desc": "Build and install into ./test-vault, created on first use."
+              }
+            ]
+          }
+        ]
+      },
+      "install": {
+        "title": "Install",
+        "subtitle": "Needs Obsidian 1.11.4 or later on the desktop, and pnpm. Afterwards enable Knowledge Flow under Settings → Community plugins, set your Todoist API token, and run Import now.",
+        "tabs": {
+          "vault": {
+            "label": "Install",
+            "note": "Replace /path/to/vault with your own vault"
+          },
+          "update": {
+            "label": "Update",
+            "note": "In the knowledge-flow folder, then run “Reload app without saving” in Obsidian"
+          }
+        }
+      },
+      "cta": {
+        "title": "Save links. Find notes.",
+        "description": "Install it into your vault, save a link to your Todoist Inbox, and run Import now.",
+        "primary": "Get started",
+        "secondary": "View on GitHub"
+      },
+      "facts": [
+        "github stars",
+        "kinds of link recognised",
+        "minutes between imports",
+        "changes made to Todoist"
+      ],
+      "plate": {
+        "label": "from link to note",
+        "right": "readme hero",
+        "caption": "Every link in the Todoist Inbox becomes one Obsidian note. The PDFs of papers are saved as well, and go on to Calibre and Notability if you turn them on."
       }
     }
   }
