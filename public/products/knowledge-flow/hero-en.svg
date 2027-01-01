@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Knowledge Flow: from Todoist to Obsidian, and papers on to Calibre and Notability</title>
+  <desc id="desc">Every link saved in Todoist becomes a note in Obsidian. The PDFs of papers are saved to a folder too, and go on to Calibre and Notability.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+    .name { font-size: 32px; font-weight: 700; }
+    .note { font-size: 21px; fill: #625C6E; }
+    .label { font-size: 24px; font-weight: 650; fill: #F6F3EC; text-anchor: middle; }
+  </style>
+  <rect width="1200" height="520" rx="24" fill="#1D1A26"/>
+
+  <g id="title-block">
+    <text x="60" y="92" font-size="56" font-weight="750" fill="#F6F3EC">Knowledge Flow</text>
+    <text x="60" y="138" font-size="27" fill="#BDB6CC">Saved links become notes, and papers reach your reading apps</text>
+  </g>
+
+  <g id="arrows" fill="none" stroke="#A88BFA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M322 330H456M444 318L456 330L444 342"/>
+    <path d="M742 330H814M814 255V405"/>
+    <path d="M814 255H886M874 243L886 255L874 267"/>
+    <path d="M814 405H886M874 393L886 405L874 417"/>
+  </g>
+  <g id="labels">
+    <text x="389" y="306" class="label">Every link</text>
+    <text x="814" y="230" class="label">Paper PDFs</text>
+  </g>
+
+  <g id="todoist">
+    <rect x="60" y="270" width="250" height="120" rx="14" fill="#FFFDF9"/>
+    <text x="84" y="325" class="name" style="fill:#D1402F">Todoist</text>
+    <text x="84" y="362" class="note">Links in your Inbox</text>
+  </g>
+  <g id="obsidian">
+    <rect x="470" y="270" width="260" height="120" rx="14" fill="#FFFDF9"/>
+    <text x="494" y="325" class="name" style="fill:#7447E0">Obsidian</text>
+    <text x="494" y="362" class="note">One note per link</text>
+  </g>
+  <g id="paper-apps">
+    <rect x="900" y="200" width="240" height="110" rx="14" fill="#FFFDF9"/>
+    <text x="924" y="250" class="name" style="fill:#26222F">Calibre</text>
+    <text x="924" y="286" class="note">Added (optional)</text>
+    <rect x="900" y="350" width="240" height="110" rx="14" fill="#FFFDF9"/>
+    <text x="924" y="400" class="name" style="fill:#26222F">Notability</text>
+    <text x="924" y="436" class="note">Opened (optional)</text>
+  </g>
+</svg>

@@ -9,7 +9,7 @@
   "hero": {
     "eyebrow": "사람과 AI의 workflow",
     "title": "AI 에이전트와 *효과적으로* 협업하는 workflow.",
-    "subtitle": "의도와 결정은 사람이, 그 사이의 작업은 agent가 맡고, 단계마다 넘겨받는 지점을 분명히 합니다. 이 workflow를 네 가지 오픈소스로 공개해 만들고 있습니다: 격리된 task 공간, 나의 언어로 쓰는 의도, 단계마다 사람이 승인하는 실행, 그리고 모든 agent의 상태가 보이는 창. 함께 써도, 따로 써도 됩니다.",
+    "subtitle": "의도와 결정은 사람이, 그 사이의 작업은 agent가 맡고, 단계마다 넘겨받는 지점을 분명히 합니다. 이 workflow를 네 가지 오픈소스로 공개해 만들고 있습니다: 격리된 task 공간, 나의 언어로 쓰는 의도, 단계마다 사람이 승인하는 실행, 그리고 모든 agent의 상태가 보이는 창. 함께 써도, 따로 써도 됩니다. 그 곁에는 매일 쓰는 작은 도구 두 가지도 있습니다: 화면 끝에서 여는 폴더, 그리고 노트가 되는 링크.",
     "meta": "오픈소스 · macOS 우선 · 공개 저장소에서 개발",
     "meta_link": "github.com/tkhwang →",
     "primary": "workflow 살펴보기"
@@ -22,7 +22,7 @@
   "products": {
     "eyebrow": "products",
     "title": "방향은 내가, 보강은 AI가.\n맡기고, 함께 검증합니다.",
-    "subtitle": "계획은 나의 의도와 취향에서 시작하고, agent에게 맡긴 일은 단계마다 사람에게 돌아옵니다. 네 도구는 이 흐름의 서로 다른 지점을 받치며, 각각 따로 써도 됩니다.",
+    "subtitle": "계획은 나의 의도와 취향에서 시작하고, agent에게 맡긴 일은 단계마다 사람에게 돌아옵니다. 네 도구는 이 흐름의 서로 다른 지점을 받치고, Bezelet과 Knowledge Flow는 그 주변의 파일과 링크를 맡습니다. 각각 따로 써도 됩니다.",
     "items": {
       "workbranch": {
         "category": "CLI + macOS Companion",
@@ -63,6 +63,26 @@
         "primary": "herdr-mods 열기",
         "secondary": "GitHub",
         "role": "agent 창"
+      },
+      "bezelet": {
+        "category": "macOS 앱",
+        "status": "사용 가능",
+        "platforms": "macOS 14+ · MIT",
+        "title": "Bezelet",
+        "description": "Mac 화면 끝에 붙는 작은 테이프, 그 뒤에 내 폴더가 있습니다. 커서를 대면 열리고, 파일을 끌어서 꺼내거나 넣고, 커서가 벗어나면 다시 숨습니다.",
+        "primary": "Bezelet 열기",
+        "secondary": "GitHub",
+        "role": "바로 쓰는 파일"
+      },
+      "knowledge-flow": {
+        "category": "Obsidian 플러그인",
+        "status": "사용 가능",
+        "platforms": "Obsidian 1.11.4+ 데스크톱 · MIT",
+        "title": "Knowledge Flow",
+        "description": "링크를 Todoist에 한 번 담으면 제목, 저자, 종류가 채워진 Obsidian 노트가 됩니다. 논문은 PDF까지 저장해 Calibre와 Notability로 이어집니다.",
+        "primary": "Knowledge Flow 열기",
+        "secondary": "GitHub",
+        "role": "링크에서 노트로"
       }
     },
     "open": "열기",
@@ -902,6 +922,365 @@
         "label": "창과 그 mod",
         "right": "readme hero",
         "caption": "layouts/main-dev.json이 만드는 Herdr 창, Catppuccin Mocha theme. 각 block에는 그것을 채우는 mod 이름이 붙어 있습니다: sidebar의 better-spaces와 agents-dev, tab bar의 tabs-dev, side panel의 git-graph, better-changes, files-dev. 가운데 pane은 ./sync.sh apply를 실행합니다."
+      }
+    },
+    "bezelet": {
+      "hero": {
+        "badge": "오픈소스 · macOS 앱",
+        "name": "Bezelet",
+        "tagline": "커서만 대면 열리는, *화면 끝의 내 폴더*.",
+        "subtitle": "방금 받은 파일 하나 때문에 Finder를 열고, 창을 옮기고, 다시 닫고 있지 않나요? Bezelet은 Mac 화면 끝에 폴더 이름이 적힌 작은 테이프를 붙여 둡니다. 커서를 대면 폴더가 열리고, 커서가 벗어나면 다시 숨습니다. 하던 일과 창 배치는 그대로입니다.",
+        "platforms": "macOS 14 이상 · MIT",
+        "figure_alt": "화면 오른쪽 끝의 노란 테이프 옆에 다운로드 폴더가 열려 있고, 폴더 탭과 최근 파일 목록이 보입니다."
+      },
+      "features": {
+        "eyebrow": "무엇을 하나",
+        "title": "열고, 꺼내고, 하던 일로.",
+        "subtitle": "평소엔 테이프, 필요할 때만 폴더. 자리를 잡아 줄 창도, 닫을 창도 없습니다.",
+        "items": [
+          {
+            "title": "평소엔 테이프 하나",
+            "description": "테이프에 커서를 대면 폴더가 나옵니다. 커서가 벗어나면 알아서 닫히므로 창을 정리할 일이 없습니다.",
+            "points": [
+              "커서로 열면 폴더를 클릭하기 전까지 키보드 입력은 쓰던 앱에 그대로 남습니다",
+              "파일을 끄는 중이거나 미리보기를 보는 중에는 닫히지 않습니다",
+              "연결된 모든 화면에 테이프가 붙습니다"
+            ]
+          },
+          {
+            "title": "끌어서 꺼내고, 끌어서 넣기",
+            "description": "폴더의 파일을 끌어서 쓰던 앱에 바로 놓습니다. 넣을 때는 파일을 테이프로 끌고 가면 폴더가 열리고, 그 안에 놓으면 됩니다.",
+            "points": [
+              "그냥 놓으면 이동, ⌥ Option을 누른 채 놓으면 복사입니다",
+              "같은 이름의 파일이 있어도 덮어쓰지 않고 “이름 2”로 저장합니다"
+            ]
+          },
+          {
+            "title": "찾고 훑어보기",
+            "description": "어느 앱에서든 ⌃⌥B를 누르면 바로 검색할 수 있습니다. Space로 미리 보고, 더블클릭으로 엽니다.",
+            "points": [
+              "미리보기가 열려 있어도 화살표 키로 다음 파일로 넘어갑니다",
+              "파일을 오른쪽 클릭하면 Finder에서 보기, 파일이나 경로 복사, 휴지통으로 이동을 할 수 있습니다"
+            ]
+          },
+          {
+            "title": "내 자리에 맞게",
+            "description": "테이프를 끌어서 상하좌우 어느 쪽 끝으로든 옮깁니다. 처음에는 다운로드 폴더가 보이고, 자주 쓰는 폴더를 더하면 탭으로 오갈 수 있습니다.",
+            "points": [
+              "목록, 아이콘, 큰 아이콘 중 고른 보기를 폴더마다 기억합니다",
+              "이름, 종류, 추가한 날짜, 수정한 날짜, 크기로 정렬합니다",
+              "테이프를 숨겨도 같은 자리의 얇은 띠에 커서를 대면 열립니다"
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "title": "조작과 설정",
+        "subtitle": "모든 조작은 테이프나 열린 폴더 안에서 합니다.",
+        "groups": [
+          {
+            "title": "마우스로",
+            "description": "테이프와 열린 폴더에서.",
+            "prompt": false,
+            "items": [
+              {
+                "cmd": "테이프에 커서 대기",
+                "desc": "폴더를 엽니다. 벗어나면 닫힙니다."
+              },
+              {
+                "cmd": "파일을 밖으로 끌기",
+                "desc": "다른 앱에서 바로 씁니다."
+              },
+              {
+                "cmd": "폴더 안에 파일 놓기",
+                "desc": "그 폴더로 이동합니다. ⌥ Option을 누르면 복사합니다."
+              },
+              {
+                "cmd": "테이프 끌기",
+                "desc": "같은 쪽에서 옮기거나 다른 쪽 끝으로 옮깁니다."
+              },
+              {
+                "cmd": "테이프 오른쪽 클릭",
+                "desc": "설정을 엽니다."
+              }
+            ]
+          },
+          {
+            "title": "키보드로",
+            "description": "⌃⌥B는 어느 앱에서든 동작합니다.",
+            "prompt": false,
+            "items": [
+              {
+                "cmd": "⌃ ⌥ B",
+                "desc": "검색할 수 있는 상태로 폴더를 엽니다. 다시 누르면 닫힙니다."
+              },
+              {
+                "cmd": "Space",
+                "desc": "선택한 파일을 미리 봅니다."
+              },
+              {
+                "cmd": "↑ ↓",
+                "desc": "파일 사이를 오갑니다. 미리보기 중에도 됩니다."
+              },
+              {
+                "cmd": "더블클릭",
+                "desc": "기본 앱으로 파일을 엽니다."
+              }
+            ]
+          },
+          {
+            "title": "설정",
+            "description": "테이프를 오른쪽 클릭하거나, 톱니바퀴나 메뉴 막대 아이콘을 누릅니다.",
+            "prompt": false,
+            "items": [
+              {
+                "cmd": "폴더 추가…",
+                "desc": "폴더를 탭으로 더합니다. 여러 개를 한 번에 고를 수 있습니다."
+              },
+              {
+                "cmd": "위치",
+                "desc": "위, 아래, 왼쪽, 오른쪽."
+              },
+              {
+                "cmd": "테이프 숨기기",
+                "desc": "커서를 감지하는 얇은 띠만 남깁니다."
+              },
+              {
+                "cmd": "로그인할 때 열기",
+                "desc": "Mac을 켜면 함께 시작합니다."
+              }
+            ]
+          },
+          {
+            "title": "소스에서 빌드",
+            "description": "macOS 14 이상과 Swift 6이 든 Xcode Command Line Tools가 필요합니다.",
+            "items": [
+              {
+                "cmd": "./scripts/build-app.sh",
+                "desc": "dist/Bezelet.app을 빌드합니다."
+              },
+              {
+                "cmd": "swift run Bezelet",
+                "desc": "앱 번들 없이 빌드하고 실행합니다."
+              },
+              {
+                "cmd": "swift test",
+                "desc": "테스트를 실행합니다."
+              }
+            ],
+            "note": "새로 빌드한 앱을 열기 전에 실행 중인 Bezelet을 메뉴 막대에서 종료하세요."
+          }
+        ]
+      },
+      "install": {
+        "title": "설치",
+        "subtitle": "macOS 14 이상이 필요합니다. 처음 한 번 다운로드 폴더 접근을 허용해 주세요.",
+        "tabs": {
+          "cask": {
+            "label": "Homebrew",
+            "note": "Bezelet.app을 응용 프로그램 폴더에 설치합니다"
+          },
+          "zip": {
+            "label": "Zip",
+            "note": "GitHub의 최신 릴리스",
+            "description": "zip을 내려받아 Bezelet.app을 응용 프로그램 폴더로 옮기세요.",
+            "action": "릴리스 열기"
+          }
+        }
+      },
+      "cta": {
+        "title": "파일 하나 때문에 Finder를 열지 마세요",
+        "description": "설치하고 테이프에 커서를 댄 뒤, 방금 받은 파일을 끌어서 쓰세요.",
+        "primary": "시작하기",
+        "secondary": "GitHub에서 보기"
+      },
+      "facts": [
+        "github stars",
+        "최신 릴리스",
+        "테이프를 붙일 수 있는 화면 끝",
+        "폴더마다 고르는 보기"
+      ],
+      "plate": {
+        "label": "테이프와 폴더",
+        "right": "readme hero",
+        "caption": "오른쪽 끝에 테이프가 붙어 있고, 그 옆에 열린 폴더에는 폴더 탭과 검색창, 최근 파일부터 보이는 목록이 있습니다."
+      }
+    },
+    "knowledge-flow": {
+      "hero": {
+        "badge": "오픈소스 · Obsidian 플러그인",
+        "name": "Knowledge Flow",
+        "tagline": "링크는 한 번만 담으세요. *읽고 정리할 곳까지 보냅니다.*",
+        "subtitle": "폰이나 Mac에서 링크를 Todoist Inbox로 공유하세요. Obsidian이 열려 있을 때 링크마다 노트를 하나씩 만들고 제목, 저자, 종류를 채웁니다. 논문은 PDF도 저장하고, 원하면 Calibre와 Notability까지 보냅니다. Todoist는 읽기만 합니다.",
+        "platforms": "Obsidian 1.11.4 이상, 데스크톱 · Notability는 macOS 전용 · MIT",
+        "figure_alt": "Todoist에 담은 모든 링크는 Obsidian 노트가 되고, 그중 논문은 PDF가 Calibre와 Notability까지 이어지는 흐름."
+      },
+      "features": {
+        "eyebrow": "무엇을 하나",
+        "title": "담는 곳은 하나, 정리는 알아서.",
+        "subtitle": "링크는 지금처럼 담기만 하세요. 정리는 플러그인이 합니다.",
+        "items": [
+          {
+            "title": "링크마다 노트 하나",
+            "description": "영상, 블로그 글, GitHub 저장소, 논문이 각각 내용이 채워진 노트가 됩니다. Obsidian을 열 때 한 번, 그다음부터 5분마다 가져옵니다.",
+            "points": [
+              "논문은 제목과 저자, 영상은 제목과 채널, 저장소는 owner/name과 설명을 채웁니다",
+              "내 템플릿을 쓸 수 있고, 템플릿에 없는 속성은 추가합니다",
+              "Inbox만 읽고, 링크 없는 작업은 무시합니다"
+            ]
+          },
+          {
+            "title": "논문은 PDF까지",
+            "description": "새 논문의 PDF를 Dropbox, iCloud Drive, Google Drive 또는 직접 고른 폴더의 Papers에 저장합니다. Calibre나 Notability를 켜면 그곳으로도 보냅니다.",
+            "points": [
+              "arXiv, .pdf로 끝나는 링크, citation_pdf_url 태그로 PDF를 알려주는 페이지를 지원합니다",
+              "Calibre에는 제목, 저자, paper 태그와 함께 추가합니다. Calibre가 열려 있으면 닫힐 때까지 기다립니다",
+              "Notability는 PDF를 연 채 앞으로 나옵니다. 가져오기 확인을 물으면 직접 마무리하세요"
+            ]
+          },
+          {
+            "title": "한 번만 만들고, 덮어쓰지 않기",
+            "description": "만들어진 노트는 내 것입니다. 옮기거나 이름을 바꾸거나 삭제해도 다시 만들지 않고, 이미 vault에 있는 링크는 건너뜁니다.",
+            "points": [
+              "작업에 적은 글은 노트의 “Todoist memo”에 남습니다",
+              "페이지에 접속할 수 없으면 다음에 다시 시도하고, 세 번 실패하면 작업에 적힌 글을 제목으로 노트를 만듭니다"
+            ]
+          },
+          {
+            "title": "Todoist는 그대로",
+            "description": "작업을 완료 처리하거나 수정, 삭제하지 않습니다. API 토큰은 vault가 아니라 Obsidian의 비밀 저장소에 보관하며, Todoist에만 보냅니다.",
+            "points": [
+              "Todoist API와 담아둔 링크에 접속하고, 정보를 읽을 때 arXiv API와 YouTube oEmbed를 씁니다",
+              "PDF 저장은 끌 수 있습니다. 꺼도 노트는 만듭니다"
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "title": "노트, 명령, 설정",
+        "subtitle": "노트에 무엇이 담기고, 무엇을 바꿀 수 있는지.",
+        "groups": [
+          {
+            "title": "링크가 노트가 되면",
+            "description": "kind 속성으로 구분합니다.",
+            "prompt": false,
+            "items": [
+              {
+                "cmd": "kind: paper",
+                "desc": "arXiv 등 논문: 제목과 저자. PDF도 저장합니다."
+              },
+              {
+                "cmd": "kind: video",
+                "desc": "YouTube 등 영상: 제목과 채널 이름."
+              },
+              {
+                "cmd": "kind: repo",
+                "desc": "GitHub 저장소: owner/name과 설명."
+              },
+              {
+                "cmd": "kind: article",
+                "desc": "그 밖의 페이지: 제목, 페이지에 있으면 저자."
+              }
+            ]
+          },
+          {
+            "title": "Obsidian 명령",
+            "description": "명령 팔레트에서 실행합니다.",
+            "prompt": false,
+            "items": [
+              {
+                "cmd": "Knowledge Flow: Import now",
+                "desc": "다음 주기를 기다리지 않고 바로 가져옵니다."
+              },
+              {
+                "cmd": "Knowledge Flow: Save the paper of the current note",
+                "desc": "이전에 가져온 논문의 PDF를 저장하거나 Notability에서 다시 엽니다."
+              }
+            ],
+            "note": "동기화하는 vault라면 노트가 중복되지 않도록 컴퓨터 한 대에서만 켜세요."
+          },
+          {
+            "title": "설정",
+            "description": "토큰만 넣으면 기본값으로 동작합니다.",
+            "prompt": false,
+            "items": [
+              {
+                "cmd": "Note folder",
+                "desc": "+"
+              },
+              {
+                "cmd": "Interval in minutes",
+                "desc": "5"
+              },
+              {
+                "cmd": "PDF location",
+                "desc": "Dropbox의 Papers 폴더"
+              },
+              {
+                "cmd": "Add to Calibre",
+                "desc": "꺼짐"
+              },
+              {
+                "cmd": "Open in Notability",
+                "desc": "꺼짐, macOS 전용"
+              }
+            ],
+            "note": "클라우드 폴더는 macOS에서만 자동으로 찾습니다."
+          },
+          {
+            "title": "개발",
+            "description": "pnpm이 필요합니다.",
+            "items": [
+              {
+                "cmd": "pnpm dev",
+                "desc": "변경할 때마다 다시 빌드합니다."
+              },
+              {
+                "cmd": "pnpm test",
+                "desc": "테스트를 실행합니다."
+              },
+              {
+                "cmd": "pnpm build",
+                "desc": "타입 검사와 프로덕션 번들."
+              },
+              {
+                "cmd": "pnpm local",
+                "desc": "빌드해서 ./test-vault에 설치합니다. 처음 실행하면 만듭니다."
+              }
+            ]
+          }
+        ]
+      },
+      "install": {
+        "title": "설치",
+        "subtitle": "Obsidian 1.11.4 이상(데스크톱)과 pnpm이 필요합니다. 설치한 뒤 설정 → 커뮤니티 플러그인에서 Knowledge Flow를 켜고, Todoist API 토큰을 넣고, Import now를 실행하세요.",
+        "tabs": {
+          "vault": {
+            "label": "설치",
+            "note": "/path/to/vault를 내 vault 경로로 바꾸세요"
+          },
+          "update": {
+            "label": "업데이트",
+            "note": "knowledge-flow 폴더에서 실행한 뒤 Obsidian에서 “Reload app without saving”을 실행하세요"
+          }
+        }
+      },
+      "cta": {
+        "title": "링크는 담기만, 노트는 알아서",
+        "description": "vault에 설치하고 Todoist Inbox에 링크를 하나 담은 뒤 Import now를 실행하세요.",
+        "primary": "시작하기",
+        "secondary": "GitHub에서 보기"
+      },
+      "facts": [
+        "github stars",
+        "구분하는 링크 종류",
+        "분마다 자동으로 가져오기",
+        "Todoist에 가하는 변경"
+      ],
+      "plate": {
+        "label": "링크에서 노트로",
+        "right": "readme hero",
+        "caption": "Todoist Inbox의 모든 링크가 Obsidian 노트 하나씩이 됩니다. 논문은 PDF도 저장하고, 켜 두었다면 Calibre와 Notability로 이어집니다."
       }
     }
   }

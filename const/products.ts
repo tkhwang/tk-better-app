@@ -1,4 +1,10 @@
-export type ProductSlug = "workbranch" | "tasteful-intent" | "skills" | "herdr-mods";
+export type ProductSlug =
+  | "workbranch"
+  | "tasteful-intent"
+  | "skills"
+  | "herdr-mods"
+  | "bezelet"
+  | "knowledge-flow";
 
 export type LocalizedAsset = {
   en: string;
@@ -193,12 +199,80 @@ export const PRODUCTS: Record<ProductSlug, ProductConfig> = {
       },
     ],
   },
+  bezelet: {
+    slug: "bezelet",
+    path: "/product/bezelet",
+    repo: "tkhwang/bezelet",
+    repoUrl: `${GITHUB}/bezelet`,
+    releasesUrl: `${GITHUB}/bezelet/releases`,
+    heroCommand: "brew install --cask tkhwang/tap/bezelet",
+    heroFigure: {
+      en: "/products/bezelet/hero-en.svg",
+      ko: "/products/bezelet/hero-ko.svg",
+      width: 1200,
+      height: 420,
+    },
+    facts: [
+      { kind: "stars" },
+      { kind: "release", tagPrefix: "v" },
+      { kind: "static", value: "4" },
+      { kind: "static", value: "3" },
+    ],
+    install: [
+      {
+        id: "cask",
+        kind: "command",
+        command: "brew install --cask tkhwang/tap/bezelet",
+      },
+      {
+        id: "zip",
+        kind: "link",
+        href: `${GITHUB}/bezelet/releases/latest`,
+      },
+    ],
+  },
+  "knowledge-flow": {
+    slug: "knowledge-flow",
+    path: "/product/knowledge-flow",
+    repo: "tkhwang/knowledge-flow",
+    repoUrl: `${GITHUB}/knowledge-flow`,
+    releasesUrl: `${GITHUB}/knowledge-flow`,
+    heroCommand:
+      "git clone https://github.com/tkhwang/knowledge-flow.git && cd knowledge-flow && pnpm install && pnpm local /path/to/vault",
+    heroFigure: {
+      en: "/products/knowledge-flow/hero-en.svg",
+      ko: "/products/knowledge-flow/hero-ko.svg",
+      width: 1200,
+      height: 520,
+    },
+    facts: [
+      { kind: "stars" },
+      { kind: "static", value: "4" },
+      { kind: "static", value: "5" },
+      { kind: "static", value: "0" },
+    ],
+    install: [
+      {
+        id: "vault",
+        kind: "command",
+        command:
+          "git clone https://github.com/tkhwang/knowledge-flow.git && cd knowledge-flow && pnpm install && pnpm local /path/to/vault",
+      },
+      {
+        id: "update",
+        kind: "command",
+        command: "git pull && pnpm install && pnpm local /path/to/vault",
+      },
+    ],
+  },
 };
 
 /** Display order on the home page. */
 export const PRODUCT_ORDER: ProductSlug[] = [
   "workbranch",
-  "tasteful-intent",
-  "skills",
   "herdr-mods",
+  "tasteful-intent",
+  "bezelet",
+  "knowledge-flow",
+  "skills",
 ];

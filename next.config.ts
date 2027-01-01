@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
-const productShortcuts = ["workbranch", "tasteful-intent", "skills", "herdr-mods"] as const;
+const productShortcuts = [
+  "workbranch",
+  "tasteful-intent",
+  "skills",
+  "herdr-mods",
+  "bezelet",
+  "knowledge-flow",
+] as const;
 
 const nextConfig: NextConfig = {
   async redirects() {

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title id="title">Bezelet</title>
+  <desc id="desc">Illustration of the Downloads folder opening as the pointer touches a yellow tape on the right edge of the screen</desc>
+  <rect width="1200" height="420" rx="24" fill="#13244A"/>
+  <g id="title-block">
+  <g transform="translate(64 62) scale(0.13) translate(-341 -173)">
+    <path d="M341 465A292 292 0 0 1 925 465V797A72 72 0 0 1 782 797C782 737 706 737 706 797A71 72 0 0 1 564 797C564 737 488 737 488 797A73.5 72 0 0 1 341 797Z" fill="#F5EAD7"/>
+    <path d="M341 701Q633 652 925 701V797A72 72 0 0 1 782 797C782 737 706 737 706 797A71 72 0 0 1 564 797C564 737 488 737 488 797A73.5 72 0 0 1 341 797Z" fill="#C8963E"/>
+    <g fill="#C8963E"><ellipse cx="540" cy="448" rx="34" ry="58"/><ellipse cx="721" cy="448" rx="34" ry="58"/><ellipse cx="630" cy="557" rx="32" ry="42"/></g>
+  </g>
+    <text x="62" y="236" font-size="84" font-weight="700" letter-spacing="-2" fill="#F5EAD7">Bezelet</text>
+    <g font-size="33" font-weight="600" fill="#F5EAD7"><text x="64" y="298">Your folders, one hover away</text><text x="64" y="342">at the edge of your screen.</text></g>
+  </g>
+  <g id="island">
+    <rect x="706" y="44" width="430" height="332" rx="18" fill="#FBF8F2"/>
+    <g font-size="21" font-weight="600"><text x="730" y="84" fill="#1C1C1E">Downloads</text><text x="852" y="84" fill="#85827C">Documents</text><text x="978" y="84" fill="#85827C">Design</text></g>
+    <g fill="none" stroke="#85827C" stroke-width="2.4" stroke-linecap="round"><circle cx="1102" cy="77" r="7"/><circle cx="1102" cy="77" r="10.5" stroke-width="3.5" stroke-dasharray="2.6 5.65" stroke-linecap="butt"/></g>
+    <text x="730" y="122" font-size="20" fill="#A5A199">Search</text>
+    <rect x="718" y="140" width="406" height="43" rx="9" fill="#F3E3B8"/>
+    <g transform="translate(732 147) scale(1.0)"><path d="M2 0H15L22 7V26a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Z" fill="#7DB48A"/><path d="M15 0V7H22Z" fill="#fff" opacity=".55"/></g><text x="768" y="169" font-size="21" fill="#1C1C1E">Trip photo.heic</text><text x="1110" y="168" font-size="18" text-anchor="end" fill="#77736B">Just now</text>
+    <g transform="translate(732 192) scale(1.0)"><path d="M2 0H15L22 7V26a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Z" fill="#D9705F"/><path d="M15 0V7H22Z" fill="#fff" opacity=".55"/></g><text x="768" y="214" font-size="21" fill="#1C1C1E">Meeting notes.pdf</text><text x="1110" y="213" font-size="18" text-anchor="end" fill="#77736B">3 min ago</text>
+    <g transform="translate(732 237) scale(1.0)"><path d="M2 0H15L22 7V26a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Z" fill="#5D8FD6"/><path d="M15 0V7H22Z" fill="#fff" opacity=".55"/></g><text x="768" y="259" font-size="21" fill="#1C1C1E">Presentation.key</text><text x="1110" y="258" font-size="18" text-anchor="end" fill="#77736B">1 hr ago</text>
+    <g transform="translate(732 282) scale(1.0)"><path d="M2 0H15L22 7V26a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Z" fill="#D9705F"/><path d="M15 0V7H22Z" fill="#fff" opacity=".55"/></g><text x="768" y="304" font-size="21" fill="#1C1C1E">Receipt.pdf</text><text x="1110" y="303" font-size="18" text-anchor="end" fill="#77736B">Yesterday</text>
+    <g transform="translate(732 327) scale(1.0)"><path d="M2 0H15L22 7V26a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Z" fill="#A183C9"/><path d="M15 0V7H22Z" fill="#fff" opacity=".55"/></g><text x="768" y="349" font-size="21" fill="#1C1C1E">Icon draft.png</text><text x="1110" y="348" font-size="18" text-anchor="end" fill="#77736B">2 days ago</text>
+  </g>
+  <g id="tape"><path d="M1200 136H1166a8 8 0 0 0-8 8V276a8 8 0 0 0 8 8H1200Z" fill="#FADE8C"/><text transform="translate(1179.0 210.0) rotate(90)" y="8.4" text-anchor="middle" font-size="22" font-weight="600" fill="#4F4730">Downloads</text><path transform="translate(1167 274) scale(1.2)" d="M0 0V31L7.5 24L12.5 36L18 33.5L13 22H23Z" fill="#111" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></g>
+</svg>

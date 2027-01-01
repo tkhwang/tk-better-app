@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Knowledge Flow: Todoist에서 Obsidian으로, 논문은 Calibre와 Notability까지</title>
+  <desc id="desc">Todoist에 담은 모든 링크는 Obsidian 노트가 된다. 논문은 PDF도 폴더에 저장되어 Calibre와 Notability로 이어진다.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+    .name { font-size: 32px; font-weight: 700; }
+    .note { font-size: 21px; fill: #625C6E; }
+    .label { font-size: 24px; font-weight: 650; fill: #F6F3EC; text-anchor: middle; }
+  </style>
+  <rect width="1200" height="520" rx="24" fill="#1D1A26"/>
+
+  <g id="title-block">
+    <text x="60" y="92" font-size="56" font-weight="750" fill="#F6F3EC">Knowledge Flow</text>
+    <text x="60" y="138" font-size="27" fill="#BDB6CC">담아둔 링크는 노트로, 논문은 읽는 앱까지</text>
+  </g>
+
+  <g id="arrows" fill="none" stroke="#A88BFA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M322 330H456M444 318L456 330L444 342"/>
+    <path d="M742 330H814M814 255V405"/>
+    <path d="M814 255H886M874 243L886 255L874 267"/>
+    <path d="M814 405H886M874 393L886 405L874 417"/>
+  </g>
+  <g id="labels">
+    <text x="389" y="306" class="label">모든 링크</text>
+    <text x="814" y="230" class="label">논문 PDF</text>
+  </g>
+
+  <g id="todoist">
+    <rect x="60" y="270" width="250" height="120" rx="14" fill="#FFFDF9"/>
+    <text x="84" y="325" class="name" style="fill:#D1402F">Todoist</text>
+    <text x="84" y="362" class="note">Inbox에 담은 링크</text>
+  </g>
+  <g id="obsidian">
+    <rect x="470" y="270" width="260" height="120" rx="14" fill="#FFFDF9"/>
+    <text x="494" y="325" class="name" style="fill:#7447E0">Obsidian</text>
+    <text x="494" y="362" class="note">링크마다 노트 하나</text>
+  </g>
+  <g id="paper-apps">
+    <rect x="900" y="200" width="240" height="110" rx="14" fill="#FFFDF9"/>
+    <text x="924" y="250" class="name" style="fill:#26222F">Calibre</text>
+    <text x="924" y="286" class="note">서재에 추가 (선택)</text>
+    <rect x="900" y="350" width="240" height="110" rx="14" fill="#FFFDF9"/>
+    <text x="924" y="400" class="name" style="fill:#26222F">Notability</text>
+    <text x="924" y="436" class="note">앱에서 열기 (선택)</text>
+  </g>
+</svg>
